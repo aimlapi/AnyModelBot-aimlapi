@@ -279,5 +279,14 @@ export default {
       steps: { oauth: { 0: "在浏览器里登录 Canva。", 1: "确认授权后，会自动回到这里。" } },
       example: "用 Canva 做一张活动海报的初稿",
     },
+    aimlapi: {
+      desc: "搜索、比较并运行 10,000+ 个 AI 工具和模型：网页搜索和抓取、文档解析、社交媒体和 SEO 数据，以及对话、图片、视频、语音模型。查模型和查账户免费；生成、对话、向量和运行工具按次计费，记在你的 AI/ML API 账户上。",
+      steps: {
+        oauth: { 0: "在浏览器里登录 AI/ML API。", 1: "确认授权后，会自动回到这里。" },
+        header: { 0: "在 AI/ML API 的 Key 页面创建一个 API Key。", 1: "把 Key 粘贴到下面。" },
+      },
+      tokenLabel: "API Key",
+      example: "找一个能读 PDF 并总结的最便宜的模型",
+    },
   },
 };

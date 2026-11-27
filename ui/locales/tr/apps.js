@@ -279,5 +279,14 @@ export default {
       steps: { oauth: { 0: "Tarayıcıda Canva oturumu aç.", 1: "Onayladıktan sonra kendiliğinden buraya dönersin." } },
       example: "Canva'da bir etkinlik afişi taslağı hazırla",
     },
+    aimlapi: {
+      desc: "10.000'den fazla yapay zekâ aracını ve modelini ara, karşılaştır ve çalıştır: web araması ve tarama, belge ayrıştırma, sosyal medya ve SEO verileri, sohbet, görsel, video ve ses modelleri. Model arama ve hesap kontrolü ücretsizdir; üretim, sohbet, embedding ve araç çalıştırmaları kullanım başına AI/ML API hesabından ücretlendirilir.",
+      steps: {
+        oauth: { 0: "Tarayıcıda AI/ML API'ye giriş yap.", 1: "Onayladıktan sonra otomatik olarak buraya dönersin." },
+        header: { 0: "AI/ML API anahtarlar sayfasında bir API anahtarı oluştur.", 1: "Anahtarı aşağıya yapıştır." },
+      },
+      tokenLabel: "API Key",
+      example: "PDF okuyup özetleyebilen en ucuz modeli bul",
+    },
   },
 };

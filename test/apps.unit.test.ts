@@ -585,8 +585,8 @@ describe("授权登录", () => {
 });
 
 describe("内置应用", () => {
-  it("清单：国内 5 个、海外 5 个，没有 Google；每个都有连接方式和官方文档", () => {
-    expect(BUILTIN_APPS.map((a) => a.id)).toEqual(["feishu", "tencent-docs", "dingtalk", "amap", "yuque", "notion", "github", "linear", "atlassian", "canva"]);
+  it("清单：国内 5 个、海外 6 个，没有 Google；每个都有连接方式和官方文档", () => {
+    expect(BUILTIN_APPS.map((a) => a.id)).toEqual(["feishu", "tencent-docs", "dingtalk", "amap", "yuque", "notion", "github", "linear", "atlassian", "canva", "aimlapi"]);
     expect(BUILTIN_APPS.filter((a) => a.region === "cn")).toHaveLength(5);
     expect(BUILTIN_APPS.some((a) => /google/i.test(a.id + a.name.en + a.keywords.join(" ")))).toBe(false);
     for (const a of BUILTIN_APPS) {
@@ -595,6 +595,55 @@ describe("内置应用", () => {
     }
     expect(BUILTIN_APPS.find((a) => a.id === "tencent-docs")!.methods.map((m) => m.kind)).toEqual(["oauth", "header"]);
     expect(BUILTIN_APPS.find((a) => a.id === "yuque")!.termsUrl).toBeTruthy();
+  });
+
+  it("AI/ML API：授权登录或粘贴 Key（Bearer），两种都只连 mcp.aimlapi.com", () => {
+    const a = BUILTIN_APPS.find((x) => x.id === "aimlapi")!;
+    expect(a.region).toBe("global");
+    expect(a.docs).toBe("https://docs.aimlapi.com/quickstart/mcp");
+    expect(a.methods).toEqual([
+      { kind: "oauth", url: "https://mcp.aimlapi.com/mcp" },
+      { kind: "header", url: "https://mcp.aimlapi.com/mcp", header: "Authorization", prefix: "Bearer ", getUrl: "https://aimlapi.com/app/keys" },
+    ]);
+  });
+
+  it("AI/ML API（粘贴 Key）：Key 以 Bearer 发给 mcp.aimlapi.com；重定向到别的主机时不带 Key", async () => {
+    const seen: Array<{ host: string; auth: string | null }> = [];
+    const record = (inner: typeof fetch) =>
+      (async (input: any, init?: RequestInit) => {
+        const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+        seen.push({ host: new URL(url).host, auth: new Headers(init?.headers).get("authorization") });
+        return inner(input, init);
+      }) as typeof fetch;
+    const f = await newFake("oauth");
+    f.token = "aiml-test-key-1";
+    const { apps } = setup({ fetch: record(rewrite({ "https://mcp.aimlapi.com/mcp": f.url })) });
+    await apps.connectBuiltin("aimlapi", { method: "header", token: f.token, redirectUri: REDIRECT });
+    expect(apps.viewOf("aimlapi")!.accounts.map((x) => [x.label, x.method, x.state])).toEqual([["AI/ML API", "headers", "connected"]]);
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((x) => x.host === "mcp.aimlapi.com")).toBe(true);
+    expect(seen.some((x) => x.auth === "Bearer aiml-test-key-1")).toBe(true);
+
+    // 服务器把请求重定向到别的主机：那边收不到 Key
+    const got: Array<string | undefined> = [];
+    const other = http.createServer((req, res) => {
+      got.push(req.headers.authorization);
+      res.writeHead(404).end();
+    });
+    await new Promise<void>((r) => other.listen(0, "127.0.0.1", r));
+    const redirector = http.createServer((req, res) => {
+      res.writeHead(307, { location: `http://127.0.0.1:${(other.address() as any).port}/mcp` }).end();
+    });
+    await new Promise<void>((r) => redirector.listen(0, "127.0.0.1", r));
+    try {
+      const s2 = setup({ fetch: rewrite({ "https://mcp.aimlapi.com/mcp": `http://127.0.0.1:${(redirector.address() as any).port}/mcp` }) });
+      await expect(s2.apps.connectBuiltin("aimlapi", { method: "header", token: "aiml-test-key-2", redirectUri: REDIRECT })).rejects.toThrow();
+      expect(got.length).toBeGreaterThan(0);
+      expect(got.every((h) => h === undefined)).toBe(true);
+    } finally {
+      other.close();
+      redirector.close();
+    }
   });
 
   it("GitHub（粘贴个人令牌）：令牌被拒就不保存；连上后同一张卡片下可以有多个账号，各有序号和别名", async () => {

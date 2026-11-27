@@ -279,5 +279,14 @@ export default {
       steps: { oauth: { 0: "Sign in to Canva in the browser.", 1: "After you approve, you’ll return here automatically." } },
       example: "Draft an event poster in Canva",
     },
+    aimlapi: {
+      desc: "Search and compare 10,000+ AI tools and models and run them: web search and crawling, document parsing, social media and SEO data, chat, image, video and speech models. Model lookups and account checks are free; generation, chat, embeddings and tool runs are billed per use to your AI/ML API account.",
+      steps: {
+        oauth: { 0: "Sign in to AI/ML API in the browser.", 1: "After you approve, you’ll return here automatically." },
+        header: { 0: "Create an API key on the AI/ML API keys page.", 1: "Paste the key below." },
+      },
+      tokenLabel: "API Key",
+      example: "Find the cheapest model that can read a PDF and summarize it",
+    },
   },
 };

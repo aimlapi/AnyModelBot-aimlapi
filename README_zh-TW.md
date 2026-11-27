@@ -276,7 +276,7 @@ npm start          # 本機管理介面：http://127.0.0.1:3600/（首次用終�
 - **記憶會延續。** 關於你本人的事記在所有機器人共用的「關於我」裡，說一次都知道，可在設定中查看、修改和撤銷；位址、電話、電子信箱先問你再記。機器人和群也各有自己的記憶，以 Markdown 儲存，互不混用；看起來像密碼、金鑰的內容不會被記住。
 - **長對話也能用下去。** 上下文快滿之前，上下文管家會壓縮，或開一個新段並帶上交接摘要。
 - **帳號全域共用。** 微信、飛書、Telegram、Slack、Discord 的聊天帳號在「設定 › 聊天管道」裡加一次，所有機器人共用，每個管道可以加多個、起別名。在通訊軟體裡發一次 `/bot 名字` 就換一個機器人聊。
-- **連線應用程式。** 左下角大頭貼選單裡的「應用程式與技能」內建飛書、騰訊文件、釘釘、高德地圖、語雀、Notion、GitHub、Linear、Atlassian、Canva 的連接器，也可以新增自訂 MCP（遠端服務或本機指令）。連一次，預設所有機器人都能用，可以按機器人、按工具收窄。唯讀直接用，寫入先問你，刪除和對外傳送每次都問。
+- **連線應用程式。** 左下角大頭貼選單裡的「應用程式與技能」內建飛書、騰訊文件、釘釘、高德地圖、語雀、Notion、GitHub、Linear、Atlassian、Canva、AI/ML API 的連接器，也可以新增自訂 MCP（遠端服務或本機指令）。連一次，預設所有機器人都能用，可以按機器人、按工具收窄。唯讀直接用，寫入先問你，刪除和對外傳送每次都問。
 - **微信和飛書。** 微信掃碼連線，飛書機器人支援串流回覆卡片；微信還能收發圖片和檔案。
 - **Telegram、Slack、Discord。** 在 設定 › 聊天管道 裡填 token 連線，不需要公用網路位址；回覆邊寫邊顯示，能收發圖片和檔案。目前只處理單聊，核准和提問回覆文字。
 - **四種執行方式。** 桌面版、命令列、Docker，以及 `127.0.0.1:3600` 的本機網頁控制台。
@@ -355,7 +355,7 @@ Modelflare 會保留請求記錄；保留什麼、保留多久，見它的[信�
 | AI 代理執行階段 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（MIT），作為獨立程序執行 |
 | 電腦操作 | [Cua Driver](https://github.com/trycua/cua)，隨應用程式封裝 |
 | 管道 | 飛書（持續連線 + 串流卡片）、微信（iLink）、Telegram（長輪詢）、Slack（Socket Mode）、Discord（Gateway） |
-| 連線應用程式 | 內建連接器：飛書、騰訊文件、釘釘、高德地圖、語雀、Notion、GitHub、Linear、Atlassian、Canva；自訂 MCP：Streamable HTTP（相容 SSE）、本機指令 |
+| 連線應用程式 | 內建連接器：飛書、騰訊文件、釘釘、高德地圖、語雀、Notion、GitHub、Linear、Atlassian、Canva、AI/ML API；自訂 MCP：Streamable HTTP（相容 SSE）、本機指令 |
 | 測試與 CI | Vitest、GitHub Actions |
 
 # 📝 路線圖

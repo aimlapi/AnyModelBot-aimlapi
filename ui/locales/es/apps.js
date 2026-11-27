@@ -279,5 +279,14 @@ export default {
       steps: { oauth: { 0: "Inicia sesión en Canva en el navegador.", 1: "Después de aprobar, volverás aquí automáticamente." } },
       example: "Crea un borrador de póster para un evento en Canva",
     },
+    aimlapi: {
+      desc: "Busca, compara y ejecuta más de 10.000 herramientas y modelos de IA: búsqueda y rastreo web, análisis de documentos, datos de redes sociales y SEO, y modelos de chat, imagen, vídeo y voz. Consultar modelos y la cuenta es gratis; la generación, el chat, los embeddings y las ejecuciones de herramientas se cobran por uso en tu cuenta de AI/ML API.",
+      steps: {
+        oauth: { 0: "Inicia sesión en AI/ML API en el navegador.", 1: "Después de aprobar, volverás aquí automáticamente." },
+        header: { 0: "Crea una clave de API en la página de claves de AI/ML API.", 1: "Pega la clave abajo." },
+      },
+      tokenLabel: "API Key",
+      example: "Encuentra el modelo más barato que pueda leer un PDF y resumirlo",
+    },
   },
 };

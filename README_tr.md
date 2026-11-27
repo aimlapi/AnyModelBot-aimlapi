@@ -274,7 +274,7 @@ Ayrıntılar için [sitemizdeki botlar sayfasına](https://anymodel.bot/tr/bots)
 - **Taşınan bellek.** Seninle ilgili şeyler Hakkımda'da durur ve tüm botların paylaşır: bir kez söyle, her bot bilsin; Ayarlar'da görüntüleyebilir, düzenleyebilir veya geri alabilirsin. Botlar bir adres, telefon numarası veya e-postayı kaydetmeden önce sorar. Her botun ve grubun ayrıca kendi belleği vardır; Markdown olarak tutulur ve ayrı durur. Parola veya anahtar gibi görünen içerik kaydedilmez.
 - **Uzun sohbetler kullanılabilir kalır.** Bir bağlam kâhyası, pencere dolmadan önce sıkıştırır veya bir devir özetiyle yeni bir kesim başlatır.
 - **Tüm botların paylaştığı hesaplar.** WeChat, Feishu, Telegram, Slack ve Discord sohbet hesaplarını Ayarlar › Sohbet kanalları altında bir kez ekle. Her bot onları paylaşır ve her kanalın takma adlı birkaç hesabı olabilir. Başka bir botla konuşmak için bir sohbet uygulamasında bir kez `/bot name` gönder.
-- **Uygulamaları bağla.** Avatar menüsündeki Uygulamalar ve beceriler, Feishu, Tencent Docs, DingTalk, Amap, Yuque, Notion, GitHub, Linear, Atlassian ve Canva için bağlayıcılarla gelir ve özel MCP bağlayıcıları ekleyebilirsin (uzak sunucular veya yerel komutlar). Bir kez bağla, her bot varsayılan olarak kullanabilsin; bot başına ve araç başına daralt. Salt okunur araçlar hemen çalışır, yazmalar önce sorar ve silmeler veya başka insanlara giden her şey her zaman sorar.
+- **Uygulamaları bağla.** Avatar menüsündeki Uygulamalar ve beceriler, Feishu, Tencent Docs, DingTalk, Amap, Yuque, Notion, GitHub, Linear, Atlassian, Canva ve AI/ML API için bağlayıcılarla gelir ve özel MCP bağlayıcıları ekleyebilirsin (uzak sunucular veya yerel komutlar). Bir kez bağla, her bot varsayılan olarak kullanabilsin; bot başına ve araç başına daralt. Salt okunur araçlar hemen çalışır, yazmalar önce sorar ve silmeler veya başka insanlara giden her şey her zaman sorar.
 - **WeChat ve Feishu.** WeChat bağlamak için bir QR kodu tara veya akışlı yanıt kartlarıyla bir Feishu botu bağla. WeChat görüntü ve dosya da taşır.
 - **Telegram, Slack ve Discord.** Ayarlar › Sohbet kanalları içinde bir belirteç yapıştır. Genel bir adres gerekmez. Yanıtlar yazıldıkça görünür ve görüntü ile dosya iki yönde de çalışır. Şimdilik yalnızca doğrudan mesajlar; onaylar ve sorular metinle yanıtlanır.
 - **Çalıştırmanın dört yolu.** Masaüstü uygulaması, komut satırı, Docker veya `127.0.0.1:3600` adresindeki yerel web konsolu.
@@ -353,7 +353,7 @@ Modelflare istek günlüklerini tutar; [Güven Merkezi](https://modelflare.dev/t
 | Ajan çalışma zamanı | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (MIT), ayrı bir süreç olarak çalışır |
 | Bilgisayar kullanımı | [Cua Driver](https://github.com/trycua/cua), paketlenmiş |
 | Kanallar | Feishu (uzun bağlantı + akışlı kartlar), WeChat (iLink), Telegram (uzun yoklama), Slack (Socket Mode), Discord (Gateway) |
-| Uygulamaları bağla | Yerleşik bağlayıcılar: Feishu, Tencent Docs, DingTalk, Amap, Yuque, Notion, GitHub, Linear, Atlassian, Canva; özel MCP: Streamable HTTP (SSE uyumlu), yerel komutlar |
+| Uygulamaları bağla | Yerleşik bağlayıcılar: Feishu, Tencent Docs, DingTalk, Amap, Yuque, Notion, GitHub, Linear, Atlassian, Canva, AI/ML API; özel MCP: Streamable HTTP (SSE uyumlu), yerel komutlar |
 | Testler ve CI | Vitest, GitHub Actions |
 
 # 📝 Yol haritası

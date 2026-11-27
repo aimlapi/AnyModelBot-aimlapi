@@ -1,5 +1,5 @@
 /**
- * 第一期内置的 10 个应用：国内 5 个（飞书、腾讯文档、钉钉、高德地图、语雀），海外 5 个（Notion、GitHub、Linear、Atlassian、Canva）。
+ * 内置的 11 个应用：国内 5 个（飞书、腾讯文档、钉钉、高德地图、语雀），海外 6 个（Notion、GitHub、Linear、Atlassian、Canva、AI/ML API）。
  * 认证方式和自定义连接器是同一套（types.ts AuthMethod），这里只是替用户把地址、默认方式和说明链接填好。
  *
  * 地址和认证方式都对着线上服务核对过（2026-11-11）：飞书、腾讯文档、Linear、Atlassian、Canva 回 401 并给出授权服务器，
@@ -153,6 +153,19 @@ export const BUILTIN_APPS: readonly BuiltinApp[] = [
     keywords: ["canva", "可画", "设计", "設計", "海报", "幻灯片", "投影片", "design", "poster", "slides", "presentation"],
     methods: [{ kind: "oauth", url: "https://mcp.canva.com/mcp" }],
     docs: "https://www.canva.dev/docs/connect/canva-mcp-server-setup/",
+  },
+  {
+    // 远程 MCP（Streamable HTTP）：授权登录，或把 AI/ML API 的 Key 放进 Authorization（Bearer）。
+    // 查模型、查账户免费；生成、对话、向量和 tools_run 按次计费，记在用户自己的 AI/ML API 账户上，所以和其他应用一样默认不连接。
+    id: "aimlapi",
+    name: { zh: "AI/ML API", en: "AI/ML API" },
+    region: "global",
+    keywords: ["aimlapi", "ai/ml api", "模型", "搜索", "网页", "爬取", "抓取", "社交媒体", "models", "search", "web", "crawl", "scrape", "seo", "image", "video", "speech"],
+    methods: [
+      { kind: "oauth", url: "https://mcp.aimlapi.com/mcp" },
+      { kind: "header", url: "https://mcp.aimlapi.com/mcp", header: "Authorization", prefix: "Bearer ", getUrl: "https://aimlapi.com/app/keys" },
+    ],
+    docs: "https://docs.aimlapi.com/quickstart/mcp",
   },
 ];
 
