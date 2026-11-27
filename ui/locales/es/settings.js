@@ -417,7 +417,7 @@ export default {
     webSearch: {
       name: "Búsqueda web",
       sub: "Búsqueda gratuita de forma predeterminada. Si agregas una clave, se usa primero",
-      keys: "búsqueda buscar web internet search tavily exa bocha zhipu keenable searxng",
+      keys: "búsqueda buscar web internet search tavily exa bocha zhipu keenable aimlapi searxng",
       auto: "Automático",
       bocha: "Bocha",
       zhipu: "Zhipu",

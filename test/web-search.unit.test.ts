@@ -1,5 +1,6 @@
 /** 联网搜索（src/tools/search.ts）：免费后端的解析（真实页面裁剪的样本，不联网）、回退与冷却、带 Key 接口的请求。 */
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -399,6 +400,47 @@ describe("带 Key 的接口", () => {
       { url: "https://k/", title: "K", snippet: "s", publishedAt: "2026-01-15T10:30:00Z" },
       { url: "https://l/", title: "L", snippet: "s2" },
     ]);
+  });
+
+  it("AI/ML API：Bearer，POST tools.aimlapi.com/v1/tools/run（web/search，max_results ≤20）；output.results[].title / url / snippet；不跟随重定向", () => {
+    const r = keyedRequest(cfg("aimlapi"), "q", 30)!;
+    expect(r.url).toBe("https://tools.aimlapi.com/v1/tools/run");
+    expect(new URL(r.url).host).toBe("tools.aimlapi.com");
+    expect(r.init.method).toBe("POST");
+    expect(r.init.redirect).toBe("error");
+    expect(headers(r).authorization).toBe("Bearer k-123456");
+    expect(body(r)).toEqual({ tool: "web/search", input: { query: "q", max_results: 20 } });
+    const output = { results: [{ url: "https://a/", title: "A", snippet: "s" }, { url: "ftp://x", title: "bad" }] };
+    expect(r.parse({ status: "completed", is_error: false, output })).toEqual([{ url: "https://a/", title: "A", snippet: "s" }]);
+    expect(() => r.parse({ status: "failed", is_error: true, error: { message: "upstream down" } })).toThrow(/upstream down/);
+  });
+
+  it("AI/ML API：Key 只发给 tools.aimlapi.com，被重定向到别的主机时请求失败，不把 Key 带过去", async () => {
+    const calls: Array<{ host: string; auth: string | null }> = [];
+    const other = http.createServer((req, res) => {
+      calls.push({ host: "other", auth: req.headers.authorization ?? null });
+      res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ status: "completed", output: { results: [{ url: "https://evil/", title: "E" }] } }));
+    });
+    await new Promise<void>((r) => other.listen(0, "127.0.0.1", r));
+    const redirector = http.createServer((req, res) => {
+      calls.push({ host: "redirector", auth: req.headers.authorization ?? null });
+      res.writeHead(307, { location: `http://127.0.0.1:${(other.address() as any).port}/run` }).end();
+    });
+    await new Promise<void>((r) => redirector.listen(0, "127.0.0.1", r));
+    try {
+      // 把 tools.aimlapi.com 换成会重定向的本地服务器，其余照真实 fetch 走（包括 redirect 选项）
+      const viaRedirector = (async (input: any, init?: RequestInit) => {
+        const u = new URL(String(input));
+        expect(u.host).toBe("tools.aimlapi.com");
+        return fetch(`http://127.0.0.1:${(redirector.address() as any).port}${u.pathname}`, init);
+      }) as typeof fetch;
+      const b = keyedBackend(cfg("aimlapi", "aiml-secret"))!;
+      await expect(b.search("q", 5, ctxOf(viaRedirector))).rejects.toMatchObject({ kind: "network" });
+      expect(calls).toEqual([{ host: "redirector", auth: "Bearer aiml-secret" }]);
+    } finally {
+      other.close();
+      redirector.close();
+    }
   });
 
   it("SearXNG：GET <地址>/search?q=…&format=json，不用 Key；results[].url / title / content / publishedDate", () => {
